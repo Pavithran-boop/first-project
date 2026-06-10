@@ -1,0 +1,297 @@
+/* --- Base Reset & Typography --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0a0f1d;
+    font-family: 'Arial', sans-serif;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* --- 🚀 Hero Section --- */
+.hero {
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 3px solid #FF10F0;
+    /* Neon Pink divider line */
+    box-shadow: 0 10px 30px rgba(255, 16, 240, 0.2);
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: hudPulse 2s infinite alternate;
+    /* HUD text throb effect */
+}
+
+.hero-content h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: #09dfdf;
+    /* Neon Cyan */
+}
+
+.hero-content .highlight {
+    color: #39FF14;
+    /* Neon Green */
+    text-shadow: 0 0 15px #39FF14;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    color: #cbd5e1;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: transparent;
+    color: #FF10F0;
+    border: 2px solid #FF10F0;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 16, 240, 0.3);
+}
+
+.cta-btn:hover {
+    background: #FF10F0;
+    color: #ffffff;
+    box-shadow: 0 0 25px #FF10F0;
+    transform: translateY(-3px);
+}
+
+/* --- 🧩 Global Section Styles --- */
+.section-block {
+    margin: 60px 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #FFFF33;
+    /* Neon Yellow */
+    text-shadow: 0 0 10px rgba(255, 255, 51, 0.4);
+}
+
+/* --- 🕹️ Gundam-Style Hobbies Grid Layout --- */
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.hobby-card {
+    background: #091124;
+    border: 2px solid #1e293b;
+    padding: 30px;
+    border-radius: 4px;
+    /* Sharper edges feel more mechanical */
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Snappy cockpit movement */
+}
+
+/* Hidden Target Lock Brackets */
+.hobby-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.hobby-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: #09dfdf;
+    /* Tactical Cyan UI Glow */
+    box-shadow: 0 0 20px rgba(9, 223, 223, 0.4),
+        inset 0 0 15px rgba(9, 223, 223, 0.1);
+}
+
+/* Draws green targeting crosshairs in corners on hover */
+.hobby-card:hover::before {
+    border-color: #39FF14;
+    margin: 6px;
+    clip-path: polygon(0 0, 20px 0, 20px 2px, 2px 2px, 2px 20px, 0 20px,
+            100% 0, 100% 20px, calc(100% - 2px) 20px, calc(100% - 2px) 2px, calc(100% - 20px) 2px, calc(100% - 20px) 0,
+            100% 100%, calc(100% - 20px) 100%, calc(100% - 20px) calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) calc(100% - 20px), 100% calc(100% - 20px),
+            0 100%, 0 calc(100% - 20px), 2px calc(100% - 20px), 2px calc(100% - 2px), 2px 20px, 20px calc(100% - 2px), 20px 100%);
+}
+
+.hobby-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.hobby-card h3 {
+    margin-bottom: 10px;
+    color: #09dfdf;
+}
+
+.hobby-card p {
+    color: #9ca3af;
+    font-size: 0.95rem;
+}
+
+/* --- 🌐 Websites Section Layout --- */
+.sites-container {
+    background: #111827;
+    border-radius: 15px;
+    padding: 10px;
+    max-width: 700px;
+    margin: 0 auto;
+    border: 1px solid #1f2937;
+}
+
+.site-row-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.site-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #1f2937;
+    transition: background 0.2s ease;
+}
+
+.site-row-link:last-child .site-row {
+    border-bottom: none;
+}
+
+.site-row-link:hover .site-row {
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.site-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* --- ⚡ Mobile Suit Thruster Ignition Buttons --- */
+.visit-btn {
+    background: transparent;
+    color: #09dfdf;
+    border: 1px solid #09dfdf;
+    padding: 10px 24px;
+    border-radius: 0px;
+    /* Sharp rectangular edges */
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    transition: color 0.3s ease;
+}
+
+/* Thruster flame overlay box */
+.visit-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #09dfdf;
+    z-index: -1;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visit-btn:hover {
+    color: #0a0f1d;
+    box-shadow: 0 0 15px #09dfdf;
+}
+
+.visit-btn:hover::after {
+    top: 0;
+    /* Floods full color upwards on hover */
+}
+
+/* --- 👣 Footer Section --- */
+.main-footer {
+    background: #070a14;
+    padding: 40px 20px;
+    margin-top: 80px;
+    border-top: 1px solid #1f2937;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #FF10F0;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #FFFF33;
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    color: #4b5563;
+}
+
+/* --- 🪐 @keyframes Animations --- */
+@keyframes hudPulse {
+    0% {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+    }
+
+    100% {
+        text-shadow: 0 0 15px rgba(9, 223, 223, 0.6);
+    }
+}
